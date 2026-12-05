@@ -463,19 +463,14 @@ function DashboardContent() {
           href="/dashboard/tracker"
           className="block border border-border rounded-2xl sm:rounded-3xl bg-gradient-to-r from-primary/15 via-secondary/15 to-primary/15 hover:from-primary/25 hover:via-secondary/25 hover:to-primary/25 px-4 sm:px-6 py-3 sm:py-4 transition-colors"
         >
-          <div className="flex items-center justify-between gap-3 sm:gap-4">
-            <div className="min-w-0">
-              <p className="text-base sm:text-xl font-bold text-text">
-                📊 Daily Macro Tracker
-              </p>
-              <p className="text-xs sm:text-sm text-text-secondary mt-0.5">
-                Log what you actually ate today — calories, protein, fat,
-                carbs.
-              </p>
-            </div>
-            <span className="shrink-0 text-text font-bold text-sm sm:text-base">
-              Open →
-            </span>
+          <div className="min-w-0">
+            <p className="text-base sm:text-xl font-bold text-text">
+              Daily Macro Tracker
+            </p>
+            <p className="text-xs sm:text-sm text-text-secondary mt-0.5">
+              Log your macros, calories, protein, fat, and carbs with just a
+              click
+            </p>
           </div>
         </Link>
 

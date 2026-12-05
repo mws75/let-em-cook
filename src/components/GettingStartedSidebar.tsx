@@ -48,7 +48,7 @@ const LOG_AS_YOU_GO_STEPS = [
   {
     number: 2,
     title: "Open the Daily Tracker",
-    desc: "Click 📊 Daily Macro Tracker at the top of the dashboard. The week strip lets you jump to any day; today is selected by default.",
+    desc: "Click Daily Macro Tracker at the top of the dashboard. The week strip lets you jump to any day; today is selected by default.",
     icon: "📅",
     color: "bg-primary/20",
   },
