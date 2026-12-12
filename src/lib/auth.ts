@@ -15,6 +15,17 @@ export class UnauthenticatedError extends Error {
   }
 }
 
+export class ForbiddenError extends Error {
+  constructor(message = "Forbidden") {
+    super(message);
+    this.name = "ForbiddenError";
+  }
+}
+
+export function isAdmin(user: Pick<User, "role" | "is_deleted"> | null): boolean {
+  return !!user && user.role === "admin" && !user.is_deleted;
+}
+
 interface UserRow extends RowDataPacket {
   user_id: number;
   user_name: string;
@@ -91,6 +102,22 @@ export async function getOptionalAuthenticatedUserId(): Promise<number | null> {
 export async function getAuthenticatedUser(): Promise<User | null> {
   const userId = await getAuthenticatedUserId();
   return await getUserById(userId);
+}
+
+/**
+ * Returns the authenticated user if they are an admin (ltc_users.role = 'admin').
+ * Throws UnauthenticatedError (→ 401) when signed out and ForbiddenError
+ * (→ 403) for any other user. Use for admin-only routes and pages.
+ */
+export async function requireAdmin(): Promise<User> {
+  const user = await getAuthenticatedUser();
+  if (!user) {
+    throw new UnauthenticatedError();
+  }
+  if (!isAdmin(user)) {
+    throw new ForbiddenError();
+  }
+  return user;
 }
 
 /**

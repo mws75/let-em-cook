@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
-import { getAuthenticatedUser, UnauthenticatedError } from "@/lib/auth";
+import {
+  getAuthenticatedUser,
+  isAdmin,
+  UnauthenticatedError,
+} from "@/lib/auth";
 import { countUserRecipes } from "@/lib/database/users";
 import { FREE_TIER_RECIPE_LIMIT } from "@/types/types";
 
@@ -29,6 +33,7 @@ export async function GET() {
       recipeLimit,
       canCreateRecipe,
       stripeCustomerId: user.stripe_customer_id,
+      isAdmin: isAdmin(user),
     };
 
     console.log("Subscription info:", response);

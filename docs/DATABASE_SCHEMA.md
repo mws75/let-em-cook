@@ -24,6 +24,7 @@ Stores user account information and preferences.
 | `profile_pic_url` | `VARCHAR(255)`    | NULL                                | URL to user's profile picture               |
 | `plan_tier`       | `VARCHAR(25)`     | NOT NULL, DEFAULT 'free'            | Subscription tier (e.g., 'free', 'premium') |
 | `is_deleted`      | `TINYINT(1)`      | NOT NULL, DEFAULT 0                 | Soft delete flag (0=active, 1=deleted)      |
+| `role`            | `VARCHAR`         | (exists in prod; not in schema.sql) | `'admin'` unlocks `/tickets` (requireAdmin) |
 | `goal_calories`   | `INT UNSIGNED`    | NULL                                | Daily calorie goal (Daily Macro Tracker)    |
 | `goal_protein_g`  | `INT UNSIGNED`    | NULL                                | Daily protein goal in grams                 |
 | `goal_fat_g`      | `INT UNSIGNED`    | NULL                                | Daily fat goal in grams                     |
@@ -192,6 +193,38 @@ Daily macro tracker — one row per user per calendar date. Entries are stored a
 - `servings`: multiplier applied client-side. Macros stored here are **post-multiplied**.
 - Macros are snapshotted into the entry — historical logs do not drift if the source recipe is later edited or deleted.
 - `logged_at`: ISO 8601 UTC instant; used for sorting within a slot, not for deciding which day the entry belongs to.
+
+---
+
+### 5. `ltc_tickets`
+
+Admin-only bug/feature tracker shown at `/tickets` (migration `006_tickets.sql`). Tickets marked **Ready to Implement** are picked up by the ticket-support-agent via `scripts/tickets-cli.mjs`. See `docs/Tickets_Implementation_Guide.md`.
+
+| Column               | Type                     | Constraints                         | Description                                          |
+| -------------------- | ------------------------ | ----------------------------------- | ---------------------------------------------------- |
+| `id`                 | `INT`                    | PRIMARY KEY, AUTO_INCREMENT         | Ticket id (oldest first = ascending id)              |
+| `ticket_name`        | `VARCHAR(255)`           | NOT NULL                            | Title                                                |
+| `ticket_body`        | `TEXT`                   | NOT NULL                            | Description                                          |
+| `ticket_type`        | `ENUM('bug','feature')`  | NOT NULL, DEFAULT 'bug'             | Type                                                 |
+| `ready_to_implement` | `TINYINT(1)`             | NOT NULL, DEFAULT 0                 | Marked ready for the agent                           |
+| `in_progress`        | `TINYINT(1)`             | NOT NULL, DEFAULT 0                 | Waterfall stage 1                                    |
+| `completed`          | `TINYINT(1)`             | NOT NULL, DEFAULT 0                 | Waterfall stage 2                                    |
+| `reviewed`           | `TINYINT(1)`             | NOT NULL, DEFAULT 0                 | Waterfall stage 3 (set only by a person)             |
+| `archived`           | `TINYINT(1)`             | NOT NULL, DEFAULT 0                 | Hidden from every stage; never picked up             |
+| `created_on`         | `DATETIME`               | NOT NULL, DEFAULT CURRENT_TIMESTAMP | Creation time (UTC)                                  |
+| `created_by`         | `VARCHAR(255)`           | NOT NULL                            | Creating admin's email                               |
+| `ready_on`           | `DATETIME`               | NULL                                | When marked ready                                    |
+| `completed_on`       | `DATETIME`               | NULL                                | When completed                                       |
+| `archived_on`        | `DATETIME`               | NULL                                | When archived                                        |
+| `agent_notes`        | `TEXT`                   | NULL                                | Agent's summary or block reason (read-only in UI)    |
+| `agent_commit`       | `VARCHAR(255)`           | NULL                                | Comma-separated short shas (read-only in UI)         |
+
+**Indexes:**
+
+- Primary Key: `id`
+- Index: `(ready_to_implement, in_progress, completed, archived)` (ix_tickets_stage)
+
+**Ready rule:** `ready_to_implement = 1 AND in_progress = 0 AND completed = 0 AND reviewed = 0 AND archived = 0`.
 
 ---
 

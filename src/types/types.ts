@@ -22,6 +22,29 @@ export type SubscriptionInfo = {
   recipeCount: number;
   recipeLimit: number | null;
   canCreateRecipe: boolean;
+  isAdmin?: boolean;
+};
+
+// Admin ticket tracker (ltc_tickets) — see docs/Tickets_Implementation_Guide.md
+export type TicketType = "bug" | "feature";
+
+export type Ticket = {
+  id: number;
+  ticket_name: string;
+  ticket_body: string;
+  ticket_type: TicketType;
+  ready_to_implement: boolean;
+  in_progress: boolean;
+  completed: boolean;
+  reviewed: boolean;
+  archived: boolean;
+  created_on: string; // ISO 8601 UTC (yyyy-MM-ddTHH:mm:ssZ)
+  created_by: string;
+  ready_on: string | null;
+  completed_on: string | null;
+  archived_on: string | null;
+  agent_notes: string | null;
+  agent_commit: string | null;
 };
 
 export type Category = {

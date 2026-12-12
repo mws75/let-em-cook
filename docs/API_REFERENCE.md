@@ -62,6 +62,10 @@ The OpenAI-backed endpoints (`check-valid-ingredients`, `check-valid-instruction
 | POST | `/api/stripe/create-checkout-session` | Required | Start Pro subscription checkout |
 | POST | `/api/stripe/create-portal-session` | Required | Open Stripe billing portal |
 | POST | `/api/stripe/webhook` | Stripe sig | Stripe subscription lifecycle events |
+| GET | `/api/tickets` | Admin | List all tickets (admin ticket tracker) |
+| POST | `/api/tickets` | Admin | Create a ticket |
+| PATCH | `/api/tickets` | Admin | Partial update (fields, ready, stage, archive) |
+| DELETE | `/api/tickets?id=` | Admin | Delete a ticket |
 | GET | `/api/user/goals` | Required | Get macro goals |
 | PUT | `/api/user/goals` | Required | Update macro goals |
 | GET | `/api/user/subscription` | Required | Get plan tier + recipe usage |
@@ -344,7 +348,8 @@ curl "http://localhost:3000/api/daily-log/range?start=2026-05-01&end=2026-05-26"
   "recipeCount": 3,
   "recipeLimit": 10,
   "canCreateRecipe": true,
-  "stripeCustomerId": "cus_..."
+  "stripeCustomerId": "cus_...",
+  "isAdmin": false
 }
 ```
 `recipeLimit` is `null` for Pro users.
