@@ -129,6 +129,22 @@ export default function NookPage() {
         </div>
       </section>
 
+      {/* Screenshot */}
+      <section className="px-5 pb-12 sm:pb-16">
+        <figure className="max-w-5xl mx-auto">
+          <img
+            src="/nook-sample-apartment.jpg"
+            alt="Nook showing a furnished one-bedroom apartment in 3D, with the furniture catalog on the left"
+            width={2000}
+            height={1149}
+            className="w-full h-auto rounded-3xl border border-border bg-surface"
+          />
+          <figcaption className="text-center text-sm text-text-secondary mt-3">
+            The sample apartment that comes with Nook. Everything in it can be moved, swapped and recolored.
+          </figcaption>
+        </figure>
+      </section>
+
       {/* What it does */}
       <section className="px-5 pb-12 sm:pb-16">
         <div className="max-w-5xl mx-auto grid gap-4 sm:grid-cols-3">
